@@ -1,0 +1,77 @@
+/* ---------- counts ---------- */
+.count-bar {
+  position: sticky;
+  top: 8px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: var(--ps-space-3);
+  flex-wrap: wrap;
+  padding: var(--ps-space-3) var(--ps-space-4);
+  margin-bottom: var(--ps-space-4);
+  box-shadow: var(--ps-shadow-lift);
+}
+@media (max-width: 899px) {
+  .count-bar {
+    top: auto;
+    bottom: calc(var(--tabbar-h) + 8px);
+    position: sticky;
+  }
+}
+.count-groups {
+  display: grid;
+  gap: var(--ps-space-3);
+}
+.count-group {
+  padding: var(--ps-space-4);
+  display: grid;
+  gap: var(--ps-space-3);
+}
+.count-group-head {
+  display: flex;
+  gap: var(--ps-space-3);
+  align-items: center;
+}
+.count-sizes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: var(--ps-space-2);
+}
+.count-cell {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1.5px solid var(--ps-line);
+  text-align: center;
+}
+.count-cell .ps-input {
+  min-height: 40px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 18px;
+  padding: 0 4px;
+}
+.count-cell--ok {
+  border-color: var(--ps-success);
+}
+.count-cell--diff {
+  border-color: var(--ps-warning);
+  background: var(--ps-warning-soft);
+}
+.count-size {
+  font-weight: 700;
+  font-size: 18px;
+}
+.count-diff {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  background: var(--ps-warning);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: var(--ps-radius-pill);
+  padding: 1px 6px;
+}

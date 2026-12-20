@@ -1,0 +1,21 @@
+/* Premium Shoe Studio. Uses tokens from @premium-shoe/brand (docs/BRAND.md). Mobile-first; works from 360px. */
+/* Pieces in cascade order: later files win. Add a rule to the piece for its screen. */
+
+@import "./styles/base.css";
+@import "./styles/shell.css";
+@import "./styles/components.css";
+@import "./styles/shoes.css";
+@import "./styles/quick-sale.css";
+@import "./styles/lists.css";
+@import "./styles/dashboard.css";
+@import "./styles/article-editor.css";
+@import "./styles/counts.css";
+@import "./styles/sales.css";
+@import "./styles/settings.css";
+@import "./styles/sheet-toasts.css";
+@import "./styles/auth.css";
+@import "./styles/print.css";
+@import "./styles/orders.css";
+@import "./styles/website.css";
+@import "./styles/poster-studio.css";
+@import "./styles/phones.css";

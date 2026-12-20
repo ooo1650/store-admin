@@ -1,0 +1,150 @@
+/* ---------- phones: tighter layouts (360 px and up) ---------- */
+.filters-toggle {
+  display: none;
+}
+.filters-more {
+  display: contents;
+}
+.simple-row > .grow {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.simple-row > .text-right {
+  flex: none;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  /* Articles: brand / category / status / stock behind a "Filters" button */
+  .filters-toggle {
+    display: inline-flex;
+    gap: 6px;
+  }
+  .filters-toggle .nav-badge {
+    position: static;
+    margin-left: 2px;
+  }
+  .filters-more {
+    display: none;
+  }
+  .filters-more[data-open] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ps-space-2);
+    flex-basis: 100%;
+  }
+  .filters-more .filter-select {
+    flex: 1 1 calc(50% - 8px);
+    max-width: none;
+    min-width: 0;
+  }
+  .filters:has(.filters-toggle) .search-box.grow {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  /* Reports: presets on one line, the two dates side by side, selects in pairs */
+  .report-filters > .chip-row {
+    flex-basis: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .report-filters > .chip-row .ps-chip {
+    flex: none;
+  }
+  .report-filters .date-input {
+    flex: 1 1 calc(50% - 8px);
+    width: auto;
+    min-width: 0;
+  }
+  .report-filters .filter-select {
+    flex: 1 1 calc(50% - 8px);
+    max-width: none;
+    min-width: 0;
+  }
+  .report-filters .filter-select[aria-label="Channel"] {
+    flex-basis: 100%;
+  }
+  /* Dashboard: today / week / month swipe sideways instead of filling a screen */
+  .kpi-row {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--ps-space-4));
+    padding: 2px var(--ps-space-4) 4px;
+    scroll-padding-inline: var(--ps-space-4);
+  }
+  .kpi-row > * {
+    scroll-snap-align: start;
+  }
+  /* Stock → needs attention: small photo beside the name, not above it */
+  .attention-card {
+    gap: var(--ps-space-3);
+    padding: var(--ps-space-3);
+  }
+  .attention-card .thumb--md {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+  }
+  .attention-card > .grow {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .attention-card > .ps-btn {
+    margin-left: auto;
+  }
+  /* Scrollable tab strips: fade the cut-off edge so it reads as "swipe for more" */
+  .tabs {
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+  /* Wide tables (className="table table--stack", each cell has data-label): every row becomes a small card, the
+     first cell is its title and the rest are label / value pairs, instead of a table that scrolls sideways */
+  .table--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table--stack,
+  .table--stack tbody,
+  .table--stack tfoot {
+    display: grid;
+    gap: var(--ps-space-2);
+  }
+  .table--stack tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px var(--ps-space-3);
+    padding: var(--ps-space-3);
+    border: 1px solid var(--ps-line);
+    border-radius: 12px;
+    background: var(--ps-surface);
+  }
+  .table--stack tfoot tr {
+    background: transparent;
+    border-style: dashed;
+  }
+  .table--stack :is(th, td) {
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    text-align: left;
+  }
+  .table--stack tr > :first-child {
+    grid-column: 1 / -1;
+  }
+  .table--stack td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--ps-text-xs);
+    font-weight: 600;
+    color: var(--ps-muted);
+  }
+  .table--stack .num {
+    text-align: left;
+  }
+}

@@ -1,0 +1,157 @@
+/* ---------- sheet + toasts ---------- */
+.sheet {
+  border: 0;
+  padding: 0;
+  background: var(--ps-surface);
+  color: var(--ps-ink);
+  width: min(520px, 100vw);
+  max-width: 100vw;
+  max-height: 92dvh;
+  border-radius: var(--ps-radius-lg);
+  box-shadow: var(--ps-shadow-lift);
+}
+.sheet--wide {
+  width: min(820px, 100vw);
+}
+/* Motion: transitions, so it can reverse mid-way. Opens 250 ms ease-out (from @starting-style), closes 140 ms ease-in.
+   `display`/`overlay` with allow-discrete keep the <dialog> on screen while it leaves; Sheet keeps its content
+   rendered for that long. Browsers without allow-discrete just close at once. */
+.sheet {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--ps-dur-exit) var(--ps-ease-in),
+    transform var(--ps-dur-exit) var(--ps-ease-in),
+    overlay var(--ps-dur-exit) allow-discrete,
+    display var(--ps-dur-exit) allow-discrete;
+}
+.sheet[open] {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--ps-dur-slow);
+  transition-timing-function: var(--ps-ease);
+}
+.sheet::backdrop {
+  background: rgb(14 14 16 / 0);
+  transition:
+    background var(--ps-dur-exit) var(--ps-ease-in),
+    overlay var(--ps-dur-exit) allow-discrete,
+    display var(--ps-dur-exit) allow-discrete;
+}
+.sheet[open]::backdrop {
+  /* --sheet-dim: 1 → 0 while the sheet is pulled down (useSheetDrag in components/ui.tsx) */
+  background: rgb(14 14 16 / calc(0.45 * var(--sheet-dim, 1)));
+  transition-duration: var(--ps-dur-slow);
+}
+@starting-style {
+  .sheet[open] {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .sheet[open]::backdrop {
+    background: rgb(14 14 16 / 0);
+  }
+}
+@media (max-width: 599px) {
+  /* phones: a bottom sheet that slides up from the edge and back down */
+  .sheet {
+    margin: auto 0 0;
+    width: 100vw;
+    border-radius: var(--ps-radius-lg) var(--ps-radius-lg) 0 0;
+    opacity: 1;
+    transform: translateY(100%);
+  }
+  .sheet[open] {
+    transform: none;
+  }
+  /* grab handle: the sheet can be pulled down to close */
+  .sheet-inner {
+    position: relative;
+  }
+  .sheet-inner::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: 99px;
+    background: var(--ps-line);
+  }
+  .sheet-head {
+    touch-action: none;
+    padding-top: calc(var(--ps-space-4) + 6px);
+  }
+  .sheet-body {
+    overscroll-behavior-y: none;
+  }
+  @starting-style {
+    .sheet[open] {
+      opacity: 1;
+      transform: translateY(100%);
+    }
+  }
+}
+.sheet-inner {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  max-height: 92dvh;
+}
+.sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--ps-space-4) var(--ps-space-5);
+  border-bottom: var(--ps-border);
+}
+.sheet-body {
+  padding: var(--ps-space-5);
+  overflow: auto;
+}
+.sheet-foot {
+  padding: var(--ps-space-4) var(--ps-space-5);
+  border-top: var(--ps-border);
+}
+.toasts {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 8px;
+  width: min(440px, calc(100vw - 24px));
+}
+@media (min-width: 900px) {
+  .toasts {
+    bottom: 24px;
+  }
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--ps-space-3);
+  background: var(--ps-ink);
+  color: var(--ps-paper);
+  padding: 12px 16px;
+  border-radius: var(--ps-radius-md);
+  box-shadow: var(--ps-shadow-lift);
+  animation: rise var(--ps-dur) var(--ps-ease);
+  font-size: var(--ps-text-sm);
+}
+.toast > span {
+  flex: 1;
+}
+.toast--error {
+  background: var(--ps-danger);
+  color: #fff;
+}
+.toast-action {
+  background: none;
+  border: 0;
+  color: var(--ps-accent);
+  font: 700 var(--ps-text-sm) var(--ps-font-ui);
+  cursor: pointer;
+  padding: 4px 8px;
+}

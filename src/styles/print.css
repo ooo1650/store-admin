@@ -1,0 +1,35 @@
+/* ---------- print (stock count difference report) ---------- */
+@media print {
+  .sidebar,
+  .tabbar,
+  .more-menu,
+  .no-print,
+  .toasts,
+  .tabs,
+  .skip-link {
+    display: none !important;
+  }
+  .main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .ps-card {
+    border: 0;
+    padding: 0;
+  }
+  .table th,
+  .table td {
+    border-bottom: 1px solid #ccc;
+  }
+  .thumb {
+    display: none;
+  }
+  .count-group {
+    break-inside: avoid;
+    border: 1px solid #ccc;
+  }
+}

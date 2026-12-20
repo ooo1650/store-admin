@@ -1,0 +1,35 @@
+/* ---------- sales ---------- */
+.sale-list {
+  display: grid;
+  gap: var(--ps-space-3);
+}
+.sale-card {
+  display: grid;
+  gap: var(--ps-space-2);
+  padding: var(--ps-space-4);
+}
+.sale-card--undone {
+  opacity: 0.6;
+}
+.sale-card--undone .sale-lines {
+  text-decoration: line-through;
+}
+.sale-head {
+  display: flex;
+  align-items: center;
+  gap: var(--ps-space-2);
+  flex-wrap: wrap;
+}
+.sale-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.sale-lines li {
+  display: flex;
+  align-items: center;
+  gap: var(--ps-space-2);
+  font-size: var(--ps-text-sm);
+}

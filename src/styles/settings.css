@@ -1,0 +1,68 @@
+/* ---------- settings ---------- */
+.accent-row {
+  display: flex;
+  gap: var(--ps-space-2);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.accent-swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid var(--ps-surface);
+  box-shadow: 0 0 0 1px var(--ps-line);
+  cursor: pointer;
+}
+.accent-swatch.active {
+  box-shadow: 0 0 0 2px var(--ps-ink);
+}
+.accent-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--ps-text-sm);
+  font-weight: 600;
+}
+.accent-custom input {
+  width: 40px;
+  height: 40px;
+  border: var(--ps-border);
+  border-radius: 50%;
+  padding: 2px;
+  background: none;
+  cursor: pointer;
+}
+.accent-preview {
+  display: flex;
+  gap: var(--ps-space-4);
+  align-items: center;
+  padding: var(--ps-space-4);
+  border-radius: var(--ps-radius-md);
+  background: var(--ps-paper);
+  flex-wrap: wrap;
+}
+.audit li {
+  display: flex;
+  gap: var(--ps-space-3);
+  padding: var(--ps-space-3) 0;
+  border-bottom: 1px solid var(--ps-line);
+  font-size: var(--ps-text-sm);
+  align-items: flex-start;
+}
+.audit-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex: none;
+  background: var(--ps-muted);
+}
+.audit-dot--create {
+  background: var(--ps-success);
+}
+.audit-dot--delete {
+  background: var(--ps-danger);
+}
+.audit-dot--action {
+  background: var(--ps-accent);
+}

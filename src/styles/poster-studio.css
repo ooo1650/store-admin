@@ -1,0 +1,200 @@
+/* Poster Studio */
+.studio-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ps-space-2) var(--ps-space-3);
+  align-items: center;
+  padding: var(--ps-space-3) var(--ps-space-4);
+  background: var(--ps-surface);
+  border-bottom: 1px solid var(--ps-line);
+}
+.studio-name {
+  flex: 1;
+  min-width: 180px;
+  max-width: 420px;
+  font-weight: 600;
+}
+.studio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ps-space-2);
+  align-items: center;
+  margin-left: auto;
+}
+.studio-grid {
+  display: grid;
+  gap: var(--ps-space-4);
+  padding: var(--ps-space-4);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 1100px) {
+  .studio-grid {
+    grid-template-columns: 280px minmax(0, 1fr) 280px;
+    align-items: start;
+  }
+  .studio-panel {
+    position: sticky;
+    top: 76px;
+    max-height: calc(100dvh - 96px);
+    overflow: auto;
+  }
+}
+.studio-panel {
+  display: grid;
+  gap: var(--ps-space-5);
+  align-content: start;
+}
+.studio-h {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ps-muted);
+}
+.studio-canvas {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+.studio-stage {
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.1),
+    0 12px 40px rgb(0 0 0 / 0.12);
+  border-radius: 4px;
+  overflow: hidden;
+  background: repeating-conic-gradient(#ddd 0% 25%, #f4f4f4 0% 50%) 50% / 16px 16px;
+  touch-action: none;
+}
+.template-grid {
+  display: grid;
+  gap: 6px;
+}
+.template-card {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--ps-line);
+  background: var(--ps-surface);
+  color: var(--ps-ink);
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+}
+.template-card span {
+  font-size: 12px;
+  color: var(--ps-muted);
+}
+.template-card--on {
+  border-color: var(--ps-accent);
+  box-shadow: 0 0 0 3px var(--ps-focus);
+}
+.kit-photos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.kit-photos button {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid var(--ps-line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--ps-stone);
+  cursor: pointer;
+}
+.kit-photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.colour-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.colour-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--ps-line);
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+}
+.colour-dot[aria-pressed="true"] {
+  outline: 3px solid var(--ps-ink);
+  outline-offset: 2px;
+}
+.colour-dot--custom {
+  background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red);
+  overflow: hidden;
+  display: inline-block;
+}
+.colour-dot--custom input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+.colour-dot:first-child::after {
+  content: "A";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: rgb(0 0 0 / 0.55);
+}
+.layer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.layer-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ps-ink);
+  cursor: pointer;
+  text-align: left;
+}
+.layer-item:hover {
+  background: var(--ps-stone);
+}
+.layer-item--on {
+  background: var(--ps-ink);
+  color: var(--ps-paper);
+}
+.layer-kind {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  flex: none;
+  opacity: 0.7;
+}
+.layer-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

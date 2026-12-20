@@ -1,0 +1,297 @@
+/* ---------- Website (Phase 4) ---------- */
+.tab-link {
+  text-decoration: none;
+}
+.tab[aria-current="page"] {
+  color: var(--ps-ink);
+  border-bottom-color: var(--ps-accent);
+}
+.radio-card[data-checked="true"] {
+  border-color: var(--ps-accent);
+  box-shadow: 0 0 0 3px var(--ps-focus);
+}
+.radio-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.radio-card {
+  position: relative;
+}
+.radio-card:focus-within {
+  outline: 3px solid var(--ps-focus);
+  outline-offset: 2px;
+}
+.ps-chip[aria-pressed="true"] {
+  background: var(--ps-ink);
+  color: var(--ps-paper);
+  border-color: var(--ps-ink);
+}
+
+.slide-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--ps-space-2);
+}
+.slide-row,
+.promo-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ps-space-3);
+  padding: var(--ps-space-3);
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius-md);
+}
+.promo-row {
+  flex-wrap: wrap;
+}
+.slide-row {
+  cursor: grab;
+}
+.slide-row--drag {
+  opacity: 0.5;
+  border-style: dashed;
+}
+.slide-thumb {
+  flex: none;
+  width: 144px;
+  aspect-ratio: 12 / 5;
+  border-radius: var(--ps-radius-sm);
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  background: var(--ps-stone);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ps-muted);
+}
+.slide-thumb--sq {
+  width: 64px;
+  aspect-ratio: 4 / 5;
+}
+.slide-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 560px) {
+  .slide-thumb {
+    width: 88px;
+  }
+  .slide-row .photo-grip {
+    display: none;
+  }
+}
+
+.editor-split {
+  display: grid;
+  gap: var(--ps-space-5);
+}
+@media (min-width: 900px) {
+  .sheet--wide:has(.editor-split) {
+    width: min(1120px, 100vw);
+  }
+  .editor-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .preview-pane {
+    position: sticky;
+    top: 0;
+  }
+}
+.preview-pane {
+  display: grid;
+  gap: var(--ps-space-3);
+}
+.slide-preview {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--ps-stone);
+  display: grid;
+  align-items: center;
+  margin-inline: auto;
+}
+.slide-preview--desktop {
+  width: 100%;
+  aspect-ratio: 12 / 5;
+}
+.slide-preview--phone {
+  width: 240px;
+  aspect-ratio: 4 / 5;
+  align-items: end;
+  outline: 8px solid var(--ps-ink);
+  outline-offset: 0;
+  border-radius: 18px;
+}
+.slide-preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.slide-preview-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ps-muted);
+  font-size: 13px;
+}
+.slide-preview::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.slide-preview--dark::before {
+  background: linear-gradient(to right, rgb(246 245 242 / 0.8), transparent 60%);
+}
+.slide-preview--light::before {
+  background: linear-gradient(to right, rgb(14 14 16 / 0.6), transparent 60%);
+}
+.slide-preview--phone.slide-preview--dark::before {
+  background: linear-gradient(to top, rgb(246 245 242 / 0.8), transparent 70%);
+}
+.slide-preview--phone.slide-preview--light::before {
+  background: linear-gradient(to top, rgb(14 14 16 / 0.65), transparent 70%);
+}
+.slide-preview-copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  padding: 6%;
+  max-width: 60%;
+  color: var(--ps-ink);
+}
+.slide-preview--phone .slide-preview-copy {
+  max-width: 100%;
+}
+.slide-preview--light .slide-preview-copy {
+  color: #f6f5f2;
+}
+.slide-preview-copy b {
+  font-size: clamp(18px, 2.6vw, 34px);
+  line-height: 1;
+}
+.slide-preview--phone .slide-preview-copy b {
+  font-size: 22px;
+}
+.slide-preview-copy span {
+  font-size: 12px;
+}
+.slide-preview-btn {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: var(--ps-accent);
+  color: var(--ps-ink);
+  font-weight: 700;
+  font-size: 12px;
+}
+.popup-preview {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-line);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.12);
+  align-items: center;
+}
+.popup-preview:not(:has(img)) {
+  grid-template-columns: 1fr;
+}
+.popup-preview img {
+  width: 120px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.bar-swatch {
+  flex: none;
+  width: 64px;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.bar-swatch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bar-swatch--ink,
+.bar-preview--ink {
+  background: var(--ps-ink);
+  color: var(--ps-paper);
+}
+.bar-swatch--accent,
+.bar-preview--accent {
+  background: var(--ps-accent);
+  color: var(--ps-ink);
+}
+.bar-swatch--light,
+.bar-preview--light {
+  background: var(--ps-surface);
+  color: var(--ps-ink);
+  border: 1px solid var(--ps-line);
+}
+.bar-preview {
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  text-align: center;
+}
+.preorder-grid {
+  display: grid;
+  gap: var(--ps-space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+}
+.card--picked {
+  box-shadow: 0 0 0 2px var(--ps-accent);
+}
+
+.poster-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--ps-space-4);
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  align-items: end;
+}
+.poster-card {
+  display: grid;
+  gap: 8px;
+}
+.poster-thumb {
+  display: grid;
+  place-items: center;
+  max-height: 320px;
+  border-radius: var(--ps-radius-md);
+  overflow: hidden;
+  background: var(--ps-stone);
+  color: var(--ps-muted);
+  border: 1px solid var(--ps-line);
+  transition:
+    transform var(--ps-dur) var(--ps-ease),
+    box-shadow var(--ps-dur);
+}
+.poster-thumb:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.12);
+}
+.poster-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
