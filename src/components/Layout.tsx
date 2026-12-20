@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { Suspense, useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
-import { get } from "../api/client";
+import { DEMO, get } from "../api/client";
 import { useAuth } from "../lib/auth";
 import { applyTheme, getThemePref, setThemePref } from "../lib/theme";
 import { chime, getOrderSound, useNewOrderAlert, useOrderSummary } from "../lib/orders";
@@ -170,6 +170,11 @@ export function Layout() {
       </aside>
 
       <main id="main" className="main" tabIndex={-1}>
+        {DEMO && (
+          <p className="demo-bar" role="note">
+            Demo Studio: browse everything; changes aren&apos;t saved.
+          </p>
+        )}
         <Suspense
           fallback={
             <div className="page">

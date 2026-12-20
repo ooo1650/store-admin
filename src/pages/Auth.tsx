@@ -2,7 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Eye, EyeOff, Footprints, MailCheck } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router";
-import { ApiError, post } from "../api/client";
+import { ApiError, DEMO, post } from "../api/client";
 import type { Me } from "../api/types";
 import { Button, TextInput } from "../components/ui";
 import { useAuth } from "../lib/auth";
@@ -110,6 +110,11 @@ export function LoginPage() {
     <AuthShell>
       <h1 className="ps-display auth-title">Sign in</h1>
       <p className="muted">Welcome back. Use the account your shop owner gave you.</p>
+      {DEMO && (
+        <p className="form-alert form-alert--ok" role="note">
+          Demo Studio: sign in with username <b>demo</b> and password <b>demo</b>.
+        </p>
+      )}
       <form onSubmit={submit} className="auth-form" noValidate>
         {error && (
           <div className="form-alert" role="alert">

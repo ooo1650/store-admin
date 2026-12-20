@@ -43,8 +43,22 @@ async function ensureCsrf() {
 
 const BASE = "/api/admin";
 
+/** Frontend-only demo (e.g. Vercel): answers from a saved snapshot, sign in with demo / demo (api/demo.ts). */
+export const DEMO = import.meta.env.VITE_DEMO === "1";
+
+async function demoCall<T>(path: string, method: string, json: unknown): Promise<T> {
+  const { demoApi } = await import("./demo"); // only in demo builds (DEMO is replaced at build time)
+  const { status, data } = await demoApi(path, method, json);
+  if (status >= 400) {
+    if (status === 403 && !path.startsWith("/auth/")) window.dispatchEvent(new CustomEvent("ps:forbidden"));
+    throw new ApiError(status, data as Record<string, unknown>);
+  }
+  return data as T;
+}
+
 export async function api<T = unknown>(path: string, init: RequestInit & { json?: unknown } = {}): Promise<T> {
   const method = (init.method ?? "GET").toUpperCase();
+  if (DEMO) return demoCall<T>(path, method, init.json);
   const headers = new Headers(init.headers);
   headers.set("Accept", "application/json");
   if (method !== "GET" && method !== "HEAD") {
@@ -85,6 +99,7 @@ export const upload = <T>(path: string, form: FormData) => api<T>(path, { method
 
 /** Download a file endpoint (exports) with the session cookie. */
 export async function download(path: string, fallbackName: string) {
+  if (DEMO) throw new ApiError(409, { detail: "Exports aren't available in this demo." });
   const res = await fetch(BASE + path, { credentials: "same-origin" });
   if (!res.ok) {
     let data: Record<string, unknown> = {};

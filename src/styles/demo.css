@@ -1,0 +1,9 @@
+/* ---------- demo build only (VITE_DEMO=1): the notice above every screen ---------- */
+.demo-bar {
+  margin: 0;
+  padding: 8px 16px;
+  background: var(--ps-ink);
+  color: var(--ps-paper);
+  font-size: 13px;
+  text-align: center;
+}
