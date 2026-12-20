@@ -1,0 +1,204 @@
+/* Minimal shared base + component primitives. Both apps import this after tokens.css. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--ps-paper);
+  color: var(--ps-ink);
+  font-family: var(--ps-font-ui);
+  font-size: var(--ps-text-md);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+:focus-visible {
+  outline: 3px solid var(--ps-focus);
+  outline-offset: 2px;
+}
+
+.ps-display {
+  font-family: var(--ps-font-display);
+  font-weight: var(--ps-display-weight);
+  font-stretch: var(--ps-display-stretch);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+
+.ps-card {
+  background: var(--ps-surface);
+  border: var(--ps-border);
+  border-radius: var(--ps-radius-lg);
+  padding: var(--ps-space-5);
+}
+
+.ps-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ps-space-2);
+  min-height: 44px;
+  padding: 0 var(--ps-space-5);
+  border-radius: var(--ps-radius-pill);
+  border: 1px solid var(--ps-ink);
+  background: var(--ps-ink);
+  color: var(--ps-paper);
+  font: 600 var(--ps-text-sm)/1 var(--ps-font-ui);
+  cursor: pointer;
+  transition:
+    transform var(--ps-dur-fast) var(--ps-ease),
+    background var(--ps-dur) var(--ps-ease);
+}
+.ps-btn:active {
+  transform: scale(0.98);
+}
+.ps-btn--accent {
+  background: var(--ps-accent);
+  border-color: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-btn--ghost {
+  background: transparent;
+  color: var(--ps-ink);
+  border-color: var(--ps-line);
+}
+.ps-btn--danger {
+  background: var(--ps-danger);
+  border-color: var(--ps-danger);
+  color: #fff;
+}
+.ps-btn--sm {
+  min-height: 36px;
+  padding: 0 var(--ps-space-4);
+}
+.ps-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ps-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--ps-radius-pill);
+  border: var(--ps-border);
+  background: var(--ps-surface);
+  font-size: var(--ps-text-sm);
+  font-weight: 500;
+}
+.ps-chip {
+  color: var(--ps-ink);
+  cursor: pointer;
+  transition: background var(--ps-dur-fast) var(--ps-ease);
+}
+.ps-chip[aria-pressed="true"] {
+  background: var(--ps-ink);
+  color: var(--ps-paper);
+  border-color: var(--ps-ink);
+}
+
+.ps-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--ps-radius-pill);
+  font-size: var(--ps-text-xs);
+  font-weight: 600;
+}
+.ps-badge--in {
+  background: var(--ps-success-soft);
+  color: var(--ps-success);
+}
+.ps-badge--low {
+  background: var(--ps-warning-soft);
+  color: var(--ps-warning);
+}
+.ps-badge--out {
+  background: var(--ps-stone);
+  color: var(--ps-muted);
+}
+.ps-badge--danger {
+  background: var(--ps-danger-soft);
+  color: var(--ps-danger);
+}
+
+.ps-tile {
+  background: var(--ps-stone);
+  border-radius: var(--ps-radius-lg);
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.ps-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--ps-space-4);
+  border: var(--ps-border);
+  border-radius: var(--ps-radius-sm);
+  background: var(--ps-surface);
+  color: var(--ps-ink);
+  font: inherit;
+}
+.ps-input:focus {
+  border-color: var(--ps-ink);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ps-focus);
+}
+
+select.ps-input {
+  appearance: none;
+  padding-right: 36px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ps-muted) 50%),
+    linear-gradient(135deg, var(--ps-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 50%,
+    calc(100% - 13px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+textarea.ps-input {
+  min-height: 88px;
+  padding: var(--ps-space-3) var(--ps-space-4);
+  resize: vertical;
+}
+.ps-num {
+  font-variant-numeric: tabular-nums;
+}
+/* skeleton: one light band sweeps left to right across every shape on the page at once (the gradient is fixed to
+   the viewport), linear, instead of each block blinking. Reduced motion: the animation stops and the band sits
+   off-screen, leaving plain stone. */
+.ps-skeleton {
+  border-radius: var(--ps-radius-sm);
+  background: var(--ps-stone)
+    linear-gradient(
+      100deg,
+      transparent 40%,
+      color-mix(in srgb, var(--ps-surface) 45%, transparent) 50%,
+      transparent 60%
+    )
+    0 0 / 300% 100% fixed;
+  animation: ps-shimmer 1.6s linear infinite;
+}
+@keyframes ps-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}

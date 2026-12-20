@@ -1,3 +1,0 @@
-# Staff app: never index.
-User-agent: *
-Disallow: /

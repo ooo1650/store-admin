@@ -1,0 +1,4 @@
+/* Self-hosted fonts (bundled from npm, no Google Fonts request at runtime).
+   Archivo with its width axis gives the bold *condensed* display face; Inter for UI. */
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/inter/index.css";
